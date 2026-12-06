@@ -24,9 +24,10 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Extract StyleUp web build
         run: |
-          unzip -q styleup-web.zip -d site
+          unzip -q styleup-web.zip -d site || test "$?" -eq 1
           test -f site/index.html
           test -f site/main.dart.js
+          test -f site/assets/AssetManifest.bin
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
